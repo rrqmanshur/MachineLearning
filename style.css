@@ -1,0 +1,55 @@
+:root {
+  --ink: #17202a; --muted: #5d6b7a; --line: #dfe5ec; --bg: #f3f5f8;
+  --brand: #0f766e; --brand-dark: #0b5a54;
+  --low: #15803d; --mid: #b45309; --high: #b91c1c;
+}
+* { box-sizing: border-box; }
+[v-cloak] { display: none; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+.top { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: 2rem clamp(1rem, 5vw, 4rem); background: #12263f; color: #fff; }
+.eyebrow { margin: 0; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: #5eead4; }
+h1 { margin: .25rem 0 .5rem; font-size: 2rem; }
+.sub { margin: 0; max-width: 46ch; color: #c5d1de; line-height: 1.5; }
+code { background: rgba(255,255,255,.12); padding: .1rem .35rem; border-radius: 4px; }
+.model-stat { display: flex; gap: 1.5rem; margin: 0; align-self: flex-end; }
+.model-stat dt { font-size: .75rem; color: #9fb2c6; }
+.model-stat dd { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 1.25rem;
+  padding: 1.5rem clamp(1rem, 5vw, 4rem); align-items: start; }
+@media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem; }
+.presets { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; }
+.chip:hover { border-color: var(--brand); color: var(--brand); }
+fieldset { border: 0; border-top: 1px solid var(--line); margin: 1rem 0 0; padding: .75rem 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .75rem 1rem; }
+legend { font-weight: 700; padding-right: .5rem; color: var(--brand-dark); }
+label { display: flex; flex-direction: column; gap: .25rem; font-size: .85rem; color: var(--muted); }
+input, select { padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 0; }
+.primary { margin-top: 1.25rem; width: 100%; padding: .8rem; border: 0; border-radius: 10px;
+  background: var(--brand); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; }
+.primary:hover { background: var(--brand-dark); }
+.primary:disabled { opacity: .6; cursor: wait; }
+.error { color: var(--high); }
+.result { position: sticky; top: 1rem; border-top: 5px solid var(--line); }
+.result h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+.result h3 { font-size: .9rem; margin: 1.25rem 0 .5rem; }
+.empty { color: var(--muted); }
+.gauge { height: 10px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.gauge-fill { height: 100%; background: currentColor; transition: width .4s; }
+.prob { font-size: 3rem; font-weight: 800; margin: .5rem 0 0; line-height: 1; }
+.prob small { font-size: .9rem; font-weight: 500; margin-left: .4rem; color: var(--muted); }
+.badge { display: inline-block; margin: .6rem 0; padding: .2rem .7rem; border-radius: 999px; background: currentColor; }
+.badge { color: inherit; }
+.risk-rendah { color: var(--low); border-top-color: var(--low); }
+.risk-sedang { color: var(--mid); border-top-color: var(--mid); }
+.risk-tinggi { color: var(--high); border-top-color: var(--high); }
+.result .badge { background: transparent; border: 1.5px solid currentColor; font-weight: 700; }
+.verdict, .factors, .hint { color: var(--ink); }
+.factors { list-style: none; padding: 0; margin: 0; }
+.factors li { display: flex; justify-content: space-between; gap: .5rem; padding: .45rem 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.factors em { font-style: normal; font-weight: 600; }
+.factors .up { color: var(--high); } .factors .down { color: var(--low); }
+.hint { background: #fef2f2; padding: .6rem .8rem; border-radius: 8px; font-size: .88rem; }

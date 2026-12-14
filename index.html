@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediksi Customer Churn</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app" v-cloak>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Tugas Besar Machine Learning</p>
+      <h1>Prediksi Customer Churn</h1>
+      <p class="sub">Model Logistic Regression (PyTorch, <code>churn_model.pth</code>) untuk memprioritaskan pelanggan telekomunikasi yang berisiko berhenti berlangganan.</p>
+    </div>
+    <dl class="model-stat" v-if="info">
+      <div><dt>ROC-AUC uji</dt><dd>{{ info.metrics.test.roc_auc.toFixed(4) }}</dd></div>
+      <div><dt>Recall churn</dt><dd>{{ (info.metrics.test.recall * 100).toFixed(1) }}%</dd></div>
+      <div><dt>Akurasi uji</dt><dd>{{ (info.metrics.test.accuracy * 100).toFixed(1) }}%</dd></div>
+    </dl>
+  </header>
+
+  <main class="layout">
+    <form class="card" @submit.prevent="submit">
+      <div class="presets">
+        <span>Contoh data:</span>
+        <button type="button" class="chip" @click="applyPreset('risky')">Pelanggan berisiko</button>
+        <button type="button" class="chip" @click="applyPreset('loyal')">Pelanggan loyal</button>
+      </div>
+
+      <fieldset>
+        <legend>Akun &amp; Tagihan</legend>
+        <label>Lama berlangganan (bulan)
+          <input type="number" min="0" max="100" v-model.number="form.tenure" required>
+        </label>
+        <label>Jenis kontrak
+          <select v-model="form.Contract"><option v-for="o in opt.Contract" :key="o">{{ o }}</option></select>
+        </label>
+        <label>Metode pembayaran
+          <select v-model="form.PaymentMethod"><option v-for="o in opt.PaymentMethod" :key="o">{{ o }}</option></select>
+        </label>
+        <label>Tagihan bulanan (USD)
+          <input type="number" min="0" step="0.01" v-model.number="form.MonthlyCharges" required>
+        </label>
+        <label>Total tagihan (USD)
+          <input type="number" min="0" step="0.01" v-model.number="totalCharges" placeholder="otomatis">
+        </label>
+        <label>Tagihan tanpa kertas
+          <select v-model="form.PaperlessBilling"><option>Yes</option><option>No</option></select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Layanan</legend>
+        <label>Layanan telepon
+          <select v-model="form.PhoneService"><option>Yes</option><option>No</option></select>
+        </label>
+        <label>Multiple lines
+          <select v-model="form.MultipleLines"><option v-for="o in opt.phone" :key="o">{{ o }}</option></select>
+        </label>
+        <label>Layanan internet
+          <select v-model="form.InternetService"><option v-for="o in opt.InternetService" :key="o">{{ o }}</option></select>
+        </label>
+        <label v-for="f in addons" :key="f.key">{{ f.label }}
+          <select v-model="form[f.key]"><option v-for="o in opt.net" :key="o">{{ o }}</option></select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Demografi</legend>
+        <label>Gender
+          <select v-model="form.gender"><option>Female</option><option>Male</option></select>
+        </label>
+        <label>Lansia (senior citizen)
+          <select v-model="form.SeniorCitizen"><option>No</option><option>Yes</option></select>
+        </label>
+        <label>Memiliki pasangan
+          <select v-model="form.Partner"><option>No</option><option>Yes</option></select>
+        </label>
+        <label>Memiliki tanggungan
+          <select v-model="form.Dependents"><option>No</option><option>Yes</option></select>
+        </label>
+      </fieldset>
+
+      <button class="primary" :disabled="loading">{{ loading ? 'Menghitung...' : 'Prediksi Churn' }}</button>
+      <p class="error" v-if="error">{{ error }}</p>
+    </form>
+
+    <aside class="card result" :class="result ? 'risk-' + result.risk_category.toLowerCase() : ''">
+      <h2>Hasil Prediksi</h2>
+      <p class="empty" v-if="!result">Isi data pelanggan lalu tekan <b>Prediksi Churn</b>.</p>
+      <template v-else>
+        <div class="gauge">
+          <div class="gauge-fill" :style="{ width: (result.churn_probability * 100) + '%' }"></div>
+        </div>
+        <p class="prob">{{ (result.churn_probability * 100).toFixed(1) }}<small>% probabilitas churn</small></p>
+        <p class="badge">Risiko {{ result.risk_category }}</p>
+        <p class="verdict">Prediksi: pelanggan
+          <b>{{ result.prediction === 'Yes' ? 'akan churn' : 'bertahan' }}</b>
+          (ambang 50%).</p>
+        <h3>Faktor paling berpengaruh</h3>
+        <ul class="factors">
+          <li v-for="f in result.top_factors" :key="f.feature">
+            <span>{{ f.feature }}</span>
+            <em :class="f.contribution > 0 ? 'up' : 'down'">{{ f.effect }}</em>
+          </li>
+        </ul>
+        <p class="hint" v-if="result.risk_category === 'Tinggi'">Rekomendasi: prioritaskan untuk dihubungi tim retensi.</p>
+      </template>
+    </aside>
+  </main>
+</div>
+<script src="/static/vendor/vue.global.prod.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
+

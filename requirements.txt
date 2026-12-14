@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2.6
+torch>=2.2
+# hanya untuk train_model.py dan pengujian:
+pandas>=2.0
+scikit-learn>=1.3
+pytest>=8.0
+httpx>=0.27
